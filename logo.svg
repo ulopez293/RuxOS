@@ -1,26 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff8a3d"/>
-      <stop offset=".55" stop-color="#e2470d"/>
-      <stop offset="1" stop-color="#8f1f08"/>
+    <linearGradient id="azul" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ad8ff"/>
+      <stop offset=".45" stop-color="#2f8cff"/>
+      <stop offset="1" stop-color="#1640c2"/>
     </linearGradient>
-    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff27a"/>
-      <stop offset="1" stop-color="#ffb000"/>
-    </linearGradient>
+    <mask id="cortes">
+      <rect width="128" height="128" fill="#fff"/>
+      <g fill="#000">
+        <path d="M73 43l15-2-6 5.5z"/>
+        <path d="M110 49l5.5 1-4 2.5z"/>
+      </g>
+      <g stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 35l6 18 13 10"/>
+        <path d="M49 82l12 7 11-5"/>
+        <path d="M50 100l13 6 11-4"/>
+      </g>
+    </mask>
   </defs>
-  <!-- Tuerca hexagonal: el blindaje -->
-  <path d="M64 4 117 34.5v59L64 124 11 93.5v-59z" fill="url(#metal)"/>
-  <path d="M64 15.5 107 40.3v47.4L64 112.5 21 87.7V40.3z" fill="#1c100c"/>
-  <path d="M64 15.5 107 40.3v47.4L64 112.5 21 87.7V40.3z" fill="none" stroke="#ff8a3d" stroke-opacity=".35" stroke-width="1.5"/>
-  <!-- Remaches -->
-  <g fill="#ffd2b8" fill-opacity=".85">
-    <circle cx="64" cy="9.5" r="2.4"/><circle cx="112.3" cy="37.3" r="2.4"/><circle cx="112.3" cy="90.7" r="2.4"/>
-    <circle cx="64" cy="118.5" r="2.4"/><circle cx="15.7" cy="90.7" r="2.4"/><circle cx="15.7" cy="37.3" r="2.4"/>
+  <g fill="url(#azul)" mask="url(#cortes)">
+    <!-- Cuernos curvados hacia atrás -->
+    <path d="M46 35C34 21 22 13 3 8c15 9 25 19 34 34z"/>
+    <path d="M55 31C49 19 45 10 36 2c4 14 6 24 7 35z"/>
+    <!-- Cabeza, mandíbula abierta y cuello en S -->
+    <path d="M38 42 56 30l18 2 10 6 12 2 22 8 4 6-10 2-16 2-12 4-2 2 20 2 8 4-14 4-18 2-8 6c-4 14 0 26 10 42H46c-6-20-10-38-6-54 2-12-4-20-2-30z"/>
+    <!-- Colmillos -->
+    <path d="M106 57.5l-3 .4 1.6 5zM97 58.8l-3 .5 1.6 5z"/>
+    <!-- Púas de la nuca -->
+    <path d="M40 55 27 58l13 7zM38 73 23 78l15 5zM40 93 25 100l16 2zM44 111 31 119l15-1z"/>
   </g>
-  <!-- R angular -->
-  <path fill-rule="evenodd" fill="#fff3ea" d="M38 32h33c12.5 0 20 7 20 17.5S83.5 67 71 67H51v29H38zM51 43.5v12h19c4.4 0 7-2.3 7-6s-2.6-6-7-6z"/>
-  <!-- Pierna de rayo: la velocidad -->
-  <path fill="url(#bolt)" stroke="#1c100c" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" d="M55 64h17l8 15 9.5-3 8.5 32-30-21-7.5 3z"/>
 </svg>
