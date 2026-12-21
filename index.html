@@ -76,6 +76,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.svg" alt="">RustOS</a>
     <nav aria-label="Secciones">
+      <a href="#propio">Kernel propio</a>
       <a href="#objetivo">Objetivo</a>
       <a href="#seguridad">Seguridad</a>
       <a href="#descargar">Descargar</a>
@@ -90,6 +91,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div>
     <span class="badge">v0.1.0 · versión alfa</span>
     <h1>Un sistema operativo escrito desde cero en <span>Rust</span>.</h1>
+    <p class="lead" style="color:var(--text);margin-top:-4px"><strong>Kernel propio:</strong> no está basado en Linux ni en ningún otro sistema.</p>
     <p class="lead">RustOS pone la seguridad primero: memoria segura por diseño, protecciones de CPU activadas desde el arranque y cuentas protegidas con criptografía moderna. Gratis para descargar y probar.</p>
     <div class="btns">
       <a class="btn primary" href="#descargar">Descargar RustOS</a>
@@ -104,6 +106,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
     <figcaption class="caption">Captura real de RustOS v0.1.0 ejecutándose en QEMU.</figcaption>
   </figure>
 </div>
+
+<section id="propio">
+  <div class="wrap">
+    <span class="tag">100 % propio</span>
+    <h2>No es Linux. Es un kernel escrito desde cero.</h2>
+    <p class="sub">Muchos sistemas "nuevos" son el kernel Linux con otra apariencia, como Android o ChromeOS. RustOS no: cada línea del kernel, de la gestión de memoria a las interrupciones, el inicio de sesión y la criptografía, está escrita desde cero en Rust. No incluye código de Linux, de Windows ni de ningún otro sistema operativo.</p>
+    <div class="cols">
+      <div class="card"><h3>Kernel propio</h3><p>Paginación, memoria, interrupciones, procesos y llamadas al sistema hechos por nosotros. Solo usamos bibliotecas de Rust pequeñas para el arranque y el acceso al hardware x86_64.</p></div>
+      <div class="card"><h3>Sin la herencia de C</h3><p>Linux arrastra más de 30 años de código en C. RustOS empieza limpio, con la seguridad de memoria de Rust desde la primera línea.</p></div>
+      <div class="card"><h3>El precio de ser propio</h3><p>No hereda los drivers ni los programas de Linux: cada driver (USB, disco, red, gráficos) y cada programa se escribe para RustOS. Por eso avanza paso a paso.</p></div>
+    </div>
+  </div>
+</section>
 
 <section id="objetivo">
   <div class="wrap">

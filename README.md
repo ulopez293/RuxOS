@@ -4,6 +4,8 @@
 
 Sistema operativo escrito desde cero en Rust, con la seguridad primero. En fase alfa.
 
+**Kernel propio:** no está basado en Linux ni en ningún otro sistema operativo.
+
 Meta: ser más seguro y más rápido que Linux.
 
 - [Descargar imagen BIOS](https://github.com/ulopez293/RustOS/releases/latest/download/rustos-bios.img) (QEMU y PCs en modo Legacy/CSM)
