@@ -141,10 +141,10 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <a class="brand" href="#"><img src="logo.svg" alt=""><span class="name">Rux<b>OS</b></span></a>
     <nav aria-label="Secciones">
       <a href="#propio">Kernel propio</a>
+      <a href="#claude">Claude</a>
+      <a href="#trabajo">Trabajo</a>
       <a href="#escritorio">Escritorio</a>
       <a href="#ataques">Ataques</a>
-      <a href="#multitarea">Multitarea</a>
-      <a href="#disco">Disco</a>
       <a href="#paquetes">Paquetes</a>
       <a href="#meta">Meta</a>
       <a href="#descargar">Descargar</a>
@@ -158,7 +158,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.7.0 alfa</div>
+      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.8.0 alfa</div>
       <h1>Blindado desde<br>el <em>kernel</em>.</h1>
       <p class="lead">RuxOS es un sistema operativo escrito <strong>desde cero en Rust</strong>, no está basado en Linux. Cada programa corre aislado y, si intenta atacar al sistema, el kernel lo detiene en el acto.</p>
       <div class="btns">
@@ -171,7 +171,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS con todas las etapas en OK">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — arranque</span></div>
-<pre id="boot"><span class="b">RuxOS v0.7.0</span>  Sistema operativo seguro escrito en Rust
+<pre id="boot"><span class="b">RuxOS v0.8.0</span>  Sistema operativo seguro escrito en Rust
   <span class="ok">[ OK ]</span> GDT + TSS (pila IST para fallos dobles)
   <span class="ok">[ OK ]</span> Tabla de interrupciones (IDT)
   <span class="ok">[ OK ]</span> Heap del kernel (páginas no ejecutables, W^X)
@@ -204,9 +204,41 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   </div>
 </div>
 
+<section id="claude">
+  <div class="wrap">
+    <div class="kicker">// nuevo en v0.8</div>
+    <h2>Claude puede actuar en RuxOS. Tú apruebas cada paso.</h2>
+    <p class="sub">RuxOS ya se conecta a internet e incluye un cliente de Claude, el asistente de Anthropic. Puede leer y escribir tus archivos y ejecutar órdenes, pero quien pregunta y actúa es RuxOS, no el asistente.</p>
+    <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · respuestas de prueba</span></div><img src="claude.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Terminal de RuxOS: Claude pide permiso para ejecutar una orden y para crear un archivo, y RuxOS pregunta si se permite"></div>
+    <figcaption>Captura real de RuxOS v0.8.0. Para la prueba, las respuestas de Claude son simuladas (por eso dice «simulado»); los permisos y las acciones son los de verdad.</figcaption></figure>
+    <div class="grid">
+      <div class="card"><h3>Nada sin tu «sí»</h3><p>Ves la orden completa antes de decidir (de los textos largos, el principio y cuánto falta), y queda anotado en la auditoría. No puede tocar cuentas ni la configuración, ni dar red a otros programas.</p></div>
+      <div class="card"><h3>Tu clave, a salvo</h3><p>La clave de la API se guarda cifrada con tu contraseña. Claude no puede pedir leerla ni cambiarla.</p></div>
+      <div class="card"><h3>Red solo para quien tú digas</h3><p>Un programa no tiene internet salvo que lo abras con <code>ejecutar --red</code>. Ninguno puede aceptar conexiones de fuera. También hay un lector de páginas web en modo texto.</p></div>
+    </div>
+    <p class="note">Necesitas una clave de la API de Anthropic y el uso se cobra en tu cuenta. Lo que escribes y lo que dejas leer se envía a Anthropic. RuxOS es un proyecto independiente, sin relación con Anthropic. El driver de red y las reglas de permisos son nuestros; TCP/IP (<a href="https://github.com/smoltcp-rs/smoltcp">smoltcp</a>) y el cifrado TLS (<a href="https://github.com/rustls/rustls">rustls</a>) son bibliotecas de código abierto en Rust.</p>
+  </div>
+</section>
+
+<section id="trabajo">
+  <div class="wrap">
+    <div class="kicker">// otra edición</div>
+    <h2>RuxOS Trabajo: para usar hoy, sobre Ubuntu.</h2>
+    <p class="sub"><strong>Esta edición sí usa Linux.</strong> El kernel propio aún no puede con Teams, VS Code o Docker. Mientras llega, un guion prepara un Ubuntu 24.04 LTS con esos programas, seguridad reforzada y el aspecto de RuxOS.</p>
+    <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · Ubuntu 24.04 en QEMU</span></div><img src="trabajo.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Escritorio de Ubuntu con el fondo del dragón de RuxOS y los programas de trabajo en la barra"></div></figure>
+    <div class="grid">
+      <div class="card"><h3>Tus programas</h3><p>Microsoft Edge, Teams (la app web oficial), VS Code, Claude y Claude Code, Amazon WorkSpaces y Docker. Se bajan de los repositorios oficiales de cada empresa.</p></div>
+      <div class="card"><h3>Más cerrado</h3><p>Se comprueba la huella de cada clave de firma, Docker funciona sin permisos de administrador, el cortafuegos rechaza conexiones de fuera y las actualizaciones de seguridad son automáticas.</p></div>
+      <div class="card"><h3>Instálalo</h3><p>En un Ubuntu 24.04 ya instalado. Lee el <a href="trabajo/instalar.sh">guion</a> antes de ejecutarlo; se puede repetir.</p><pre class="cmd">curl -fO https://ulopez293.github.io/RuxOS/trabajo/instalar.sh
+echo "1bcf8f70597d819532ff170409ec334817d04dcb7456fa7881d2709b3f3f8897  instalar.sh" | sha256sum -c && bash instalar.sh</pre></div>
+    </div>
+    <p class="note">Probado en una máquina virtual: todos los programas abren hasta su inicio de sesión y Docker ejecuta contenedores. Aún no se ha probado en una PC real, ni con cámaras, altavoces o gráficas concretas. La app de Claude para Linux está en beta. Ubuntu, Microsoft, Docker, Anthropic y Amazon no participan en este proyecto.</p>
+  </div>
+</section>
+
 <section id="escritorio">
   <div class="wrap">
-    <div class="kicker">// nuevo en v0.7</div>
+    <div class="kicker">// desde v0.7</div>
     <h2>Ya tiene escritorio. También escrito desde cero.</h2>
     <p class="sub">Ventanas, menú, barra de tareas y ratón, dibujados por el propio RuxOS sin ninguna biblioteca gráfica de otro sistema.</p>
     <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="escritorio.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Captura real del escritorio de RuxOS con la terminal, el monitor del sistema y la calculadora"></div>
@@ -329,7 +361,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
         <li><span class="st">AISLADO</span><div><b>Sin código nuevo en memoria</b><span>Ningún programa puede crear memoria ejecutable: solo corre el código firmado que traía.</span></div></li>
         <li><span class="st">AISLADO</span><div><b>Direcciones aleatorias (ASLR)</b><span>El programa y su memoria dinámica se cargan en un lugar distinto cada vez.</span></div></li>
         <li><span class="st">AISLADO</span><div><b>El teclado es de quien está delante</b><span>Un programa en segundo plano no puede leer lo que escribes.</span></div></li>
-        <li><span class="st">PROBADO</span><div><b>23 de 23 ataques bloqueados</b><span>El paquete <code>ataque-linux</code> intenta romper esta capa. Puedes ejecutarlo tú.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>24 de 24 ataques bloqueados, y 17 de 17 por red</b><span>El paquete <code>ataque-linux</code> intenta romper esta capa. Puedes ejecutarlo tú.</span></div></li>
       </ul>
       <figure>
         <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="linux.png" width="790" height="340" alt="Captura real de RuxOS: wc, cat y factor, programas de Linux, se ejecutan; cat no encuentra un archivo que no existe"></div>
@@ -398,12 +430,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// descargar</div>
     <h2>Pruébalo hoy</h2>
-    <p class="sub">Imágenes de disco de unos 5 MB. Lo más seguro es empezar en una máquina virtual.</p>
+    <p class="sub">Imágenes de disco de unos 5 MB, más dos discos opcionales. Lo más seguro es empezar en una máquina virtual.</p>
     <div class="dl">
       <div class="card"><div class="tag">Recomendada</div><h3>Imagen BIOS · ruxos-bios.img</h3><p>Para QEMU y PCs en modo Legacy/CSM. En este modo también funciona un teclado USB.</p><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-bios.img">Descargar BIOS</a></div>
       <div class="card"><div class="tag">PCs modernas</div><h3>Imagen UEFI · ruxos-uefi.img</h3><p>Para equipos UEFI. Requiere desactivar Secure Boot y, por ahora, un teclado PS/2.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-uefi.img">Descargar UEFI</a></div>
       <div class="card"><div class="tag">Tus datos</div><h3>Disco de datos · ruxos-datos.img</h3><p>32 MB vacíos donde RuxOS guarda cuentas y archivos cifrados. Descárgalo una vez y consérvalo.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-datos.img">Descargar disco</a></div>
-      <div class="card"><div class="tag">Programas</div><h3>Disco de paquetes · ruxos-paquetes.img</h3><p>Programas firmados para instalar con <code>instalar</code>, incluidas herramientas de Linux (<a href="https://github.com/ulopez293/RuxOS/releases/latest/download/LICENCIAS-TERCEROS.txt">licencias</a>), y dos paquetes maliciosos de demostración que RuxOS rechaza.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-paquetes.img">Descargar paquetes</a></div>
+      <div class="card"><div class="tag">Programas</div><h3>Disco de paquetes · ruxos-paquetes.img</h3><p>Programas firmados para instalar con <code>instalar</code>, incluidos Claude, el lector web y herramientas de Linux (<a href="https://github.com/ulopez293/RuxOS/releases/latest/download/LICENCIAS-TERCEROS.txt">licencias</a>), y dos paquetes maliciosos de demostración que RuxOS rechaza.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-paquetes.img">Descargar paquetes</a></div>
       <div class="card"><div class="tag">Verificación</div><h3>Sumas SHA-256</h3><p>Comprueba que la imagen no se alteró antes de arrancarla.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/SHA256SUMS.txt">Descargar sumas</a></div>
     </div>
     <div class="grid" style="margin-top:16px">
@@ -436,10 +468,11 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li class="done"><span class="st">Hecho · v0.5</span><b>Programas firmados</b><span class="d">Paquetes con firma Ed25519 propia, verificada al instalar y al ejecutar, con protección contra versiones antiguas.</span></li>
       <li class="done"><span class="st">Hecho · v0.6</span><b>Programas de Linux y velocidad</b><span class="d">Capa de compatibilidad propia para programas estáticos de consola, disco por DMA, reloj de precisión y kernel optimizado.</span></li>
       <li class="done"><span class="st">Hecho · v0.7</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas, menú, siete aplicaciones y teclado en español.</span></li>
+      <li class="done"><span class="st">Hecho · v0.8</span><b>Red y Claude con permisos</b><span class="d">Driver de red propio, TLS, lector web de texto y un asistente que pide permiso para cada acción.</span></li>
       <li class="next"><span class="st">Siguiente</span><b>Actualizar el propio sistema</b><span class="d">Actualizaciones firmadas de RuxOS con vuelta atrás segura (A/B).</span></li>
       <li><span class="st">Después</span><b>Hilos, varios núcleos y defensas contra Spectre</b><span class="d">Para ejecutar programas de Linux más grandes y proteger CPUs antiguas.</span></li>
       <li><span class="st">Después</span><b>USB, toda la RAM y más hardware</b><span class="d">Driver xHCI propio para teclados y memorias USB.</span></li>
-      <li><span class="st">Después</span><b>Red segura y navegador propio</b><span class="d">TCP/IP, DNS y TLS; un navegador sencillo para HTML y CSS.</span></li>
+      <li><span class="st">Después</span><b>Navegador propio</b><span class="d">Un navegador sencillo para HTML y CSS, y más tarjetas de red.</span></li>
       <li><span class="st">Después</span><b>Antimalware con Rusticida</b><span class="d">El motor de <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> analizará cada programa antes de ejecutarlo.</span></li>
     </ul>
   </div>
@@ -449,13 +482,15 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.7.0:</p>
+    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.8.0 (kernel propio):</p>
     <ul class="limits">
-      <li><strong>De Linux, solo programas sencillos:</strong> de consola, estáticos, de un solo hilo y firmados por RuxOS. No pueden escribir archivos, usar la red ni crear procesos. Chrome, Firefox o los juegos no funcionan, y los programas de Windows tampoco.</li>
+      <li><strong>De Linux, solo programas sencillos:</strong> de consola, estáticos, de un solo hilo y firmados por RuxOS. No pueden escribir archivos ni crear procesos. Chrome, Firefox o los juegos no funcionan, y los programas de Windows tampoco.</li>
       <li><strong>Sin defensas contra Spectre y Meltdown.</strong> En CPUs antiguas vulnerables, un programa malicioso podría leer memoria del kernel.</li>
       <li><strong>Un solo núcleo de la CPU,</strong> con hasta 32 programas a la vez.</li>
       <li><strong>El propio sistema no se actualiza solo:</strong> para una versión nueva de RuxOS hay que descargar su imagen. Los programas sí se actualizan con <code>instalar</code>.</li>
-      <li><strong>Sin red ni navegador.</strong> Están en la hoja de ruta.</li>
+      <li><strong>Red limitada:</strong> solo tarjetas Intel e1000 (la de QEMU y PCs antiguas), por cable, IPv4 y conexiones salientes. Sin wifi.</li>
+      <li><strong>El lector web es de texto:</strong> sin imágenes, estilos, JavaScript ni inicio de sesión.</li>
+      <li><strong>Claude:</strong> probado de principio a fin con respuestas simuladas, y contra el servidor real solo hasta comprobar la clave. No es la app oficial ni Claude Code. Como no hay copiar y pegar, la clave se escribe a mano.</li>
       <li><strong>El escritorio aún es básico:</strong> sus siete aplicaciones forman parte del kernel y los programas externos solo muestran texto en la terminal. No hay copiar y pegar, ni sonido, ni cámara.</li>
       <li><strong>Guardar requiere el disco de datos</strong> (<code>ruxos-datos.img</code>) de 32 MB en un controlador ATA. El de 8 MB de versiones anteriores sigue valiendo, pero en él apenas caben programas de Linux. Funciona en QEMU y en PCs con disco IDE. Al arrancar desde USB aún no se guarda nada: falta el driver USB.</li>
       <li><strong>Los nombres de usuario y de archivo no se cifran;</strong> el contenido sí. Con acceso físico al disco se pueden borrar o alterar cuentas (RuxOS lo detecta en los archivos, no en las cuentas).</li>

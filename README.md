@@ -12,4 +12,6 @@ Sistema operativo blindado, escrito desde cero en Rust. En fase alfa.
 - [Página web](https://ulopez293.github.io/RuxOS/)
 - [Versiones](https://github.com/ulopez293/RuxOS/releases)
 
+**RuxOS Trabajo** es otra edición: un [guion](https://ulopez293.github.io/RuxOS/#trabajo) que prepara un Ubuntu 24.04 (con el kernel Linux) con Teams, VS Code, Claude, WorkSpaces y Docker.
+
 Es gratis. Este repositorio contiene la página web y las versiones descargables. Las fuentes Space Grotesk y JetBrains Mono se distribuyen bajo la licencia SIL Open Font License (ver `fuentes/`).
