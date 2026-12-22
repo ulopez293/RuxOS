@@ -144,6 +144,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <a href="#ataques">Ataques</a>
       <a href="#multitarea">Multitarea</a>
       <a href="#disco">Disco</a>
+      <a href="#paquetes">Paquetes</a>
       <a href="#meta">Meta</a>
       <a href="#descargar">Descargar</a>
       <a href="#ruta">Hoja de ruta</a>
@@ -156,7 +157,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.4.0 alfa</div>
+      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.5.0 alfa</div>
       <h1>Blindado desde<br>el <em>kernel</em>.</h1>
       <p class="lead">RuxOS es un sistema operativo escrito <strong>desde cero en Rust</strong>, no está basado en Linux. Cada programa corre aislado y, si intenta atacar al sistema, el kernel lo detiene en el acto.</p>
       <div class="btns">
@@ -169,13 +170,14 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS con todas las etapas en OK">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — arranque</span></div>
-<pre id="boot"><span class="b">RuxOS v0.4.0</span>  Sistema operativo seguro escrito en Rust
+<pre id="boot"><span class="b">RuxOS v0.5.0</span>  Sistema operativo seguro escrito en Rust
   <span class="ok">[ OK ]</span> GDT + TSS (pila IST para fallos dobles)
   <span class="ok">[ OK ]</span> Tabla de interrupciones (IDT)
   <span class="ok">[ OK ]</span> Heap del kernel (páginas no ejecutables, W^X)
   <span class="ok">[ OK ]</span> Endurecimiento de CPU (NX, WP, SMEP, SMAP, UMIP)
   <span class="ok">[ OK ]</span> Generador aleatorio (RDRAND)
   <span class="ok">[ OK ]</span> Autoprueba criptográfica (SHA-256, HMAC, ChaCha20)
+  <span class="ok">[ OK ]</span> Firmas Ed25519 (RFC 8032) y clave de RuxOS
   <span class="ok">[ OK ]</span> Modo usuario (anillo 3, SYSCALL, espacios aislados)
   <span class="ok">[ OK ]</span> Interrupciones (PIC, temporizador 100 Hz, teclado)
   <span class="ok">[ OK ]</span> Disco de datos (ATA, copias A/B con SHA-256)
@@ -193,7 +195,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="stats">
     <div class="stat"><b>100 %</b><span>kernel propio, sin código de Linux</span></div>
     <div class="stat"><b>6/6</b><span>ataques bloqueados en cada prueba</span></div>
-    <div class="stat"><b>9/9</b><span>etapas de arranque verificadas</span></div>
+    <div class="stat"><b>10/10</b><span>etapas de arranque verificadas</span></div>
     <div class="stat"><b>0</b><span>contraseñas de fábrica</span></div>
   </div>
 </div>
@@ -256,7 +258,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
 <section id="disco">
   <div class="wrap">
-    <div class="kicker">// nuevo en v0.4</div>
+    <div class="kicker">// desde v0.4</div>
     <h2>Apaga el equipo. Tus datos siguen ahí, cifrados.</h2>
     <p class="sub">RuxOS v0.4 guarda las cuentas y tus archivos en un disco de datos, con un driver de disco propio. Prueba <code>escribir notas.txt hola</code>, <code>archivos</code>, <code>leer notas.txt</code> y <code>disco</code>.</p>
     <div class="attacks">
@@ -275,6 +277,27 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
+<section id="paquetes">
+  <div class="wrap">
+    <div class="kicker">// nuevo en v0.5</div>
+    <h2>Instala programas. Solo los firmados entran.</h2>
+    <p class="sub">RuxOS v0.5 instala programas desde un disco de paquetes. Cada paquete lleva una firma Ed25519 que el kernel comprueba con la clave de RuxOS. El verificador está escrito desde cero y probado contra una biblioteca de referencia con cientos de firmas válidas y alteradas.</p>
+    <div class="attacks">
+      <ul class="alist">
+        <li><span class="st">BLOQUEADO</span><div><b>Troyano firmado por un atacante</b><span>Un paquete firmado con otra clave se rechaza: solo la clave de RuxOS abre la puerta.</span></div></li>
+        <li><span class="st">BLOQUEADO</span><div><b>Paquete alterado tras firmarse</b><span>Cambiar un solo bit del programa invalida la firma.</span></div></li>
+        <li><span class="st">BLOQUEADO</span><div><b>Volver a una versión vieja</b><span>Instalar una versión más antigua que la que tienes se rechaza (anti-reversión).</span></div></li>
+        <li><span class="st">BLOQUEADO</span><div><b>Alterar un programa ya instalado</b><span>La firma se comprueba antes de cada ejecución: un programa modificado en el disco no llega a ejecutarse.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>Solo el administrador instala</b><span>Cualquier usuario ejecuta los programas instalados, pero instalar y desinstalar exige ser administrador.</span></div></li>
+      </ul>
+      <figure>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="paquetes.png" width="790" height="495" alt="Captura real de RuxOS: la orden paquetes muestra dos paquetes con firma válida y dos rechazados; instalar troyano y parche-falso falla; instalar tabla funciona y se ejecuta"></div>
+        <figcaption>Captura real de RuxOS v0.5.0: dos paquetes maliciosos rechazados y uno firmado instalado y ejecutado.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="meta">
   <div class="wrap">
     <div class="goal">
@@ -288,7 +311,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
           <tr><td>Tamaño del kernel</td><td class="win">Pequeño: se puede auditar</td><td>Unos 30 millones de líneas</td></tr>
           <tr><td>Configuración inicial</td><td class="win">Segura por defecto, sin contraseñas de fábrica</td><td>Depende de cada distribución</td></tr>
           <tr><td>Hardware compatible</td><td class="lose">PCs x86_64 y máquinas virtuales</td><td class="win">Casi todo</td></tr>
-          <tr><td>Programas disponibles</td><td class="lose">Los incluidos en RuxOS</td><td class="win">Decenas de miles</td></tr>
+          <tr><td>Programas disponibles</td><td class="lose">Los de RuxOS y sus paquetes firmados</td><td class="win">Decenas de miles</td></tr>
           <tr><td>Rendimiento</td><td colspan="2">Publicaremos pruebas reproducibles cuando ambos puedan ejecutar los mismos programas.</td></tr>
         </tbody>
       </table>
@@ -300,7 +323,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// ya funciona</div>
     <h2>Seguridad en cada capa</h2>
-    <p class="sub">Todo esto está implementado en la versión 0.4.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
+    <p class="sub">Todo esto está implementado en la versión 0.5.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
     <div class="grid">
       <div class="card"><div class="tag">CPU</div><h3>NX, WP, SMEP, SMAP, UMIP</h3><p>Datos no ejecutables, código del kernel inmodificable, y el kernel nunca ejecuta ni toca memoria de usuario por accidente.</p></div>
       <div class="card"><div class="tag">Procesos</div><h3>Espacios aislados</h3><p>Cada programa tiene su propia memoria, que se borra al terminar. Registros a cero al entrar: nada del kernel se filtra.</p></div>
@@ -312,6 +335,8 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <div class="card"><div class="tag">Memoria</div><h3>Pilas con guarda, cero fugas</h3><p>Cada proceso tiene su propia pila del kernel con página de guarda. Al terminar, su memoria se borra y <code>info</code> lo comprueba: 0 KiB.</p></div>
       <div class="card"><div class="tag">Disco</div><h3>Archivos cifrados</h3><p>Cada archivo se cifra con ChaCha20 y una clave que solo tu contraseña abre. Ni el administrador puede leerlo.</p></div>
       <div class="card"><div class="tag">Guardado</div><h3>A prueba de apagones</h3><p>Dos copias con SHA-256: si se va la luz a mitad de un guardado, RuxOS arranca con la copia anterior.</p></div>
+      <div class="card"><div class="tag">Paquetes</div><h3>Firmados con Ed25519</h3><p>Solo se instalan programas firmados por RuxOS, y la firma se vuelve a comprobar antes de cada ejecución.</p></div>
+      <div class="card"><div class="tag">Versiones</div><h3>Sin vuelta atrás</h3><p>No se puede instalar una versión más antigua que la que ya tienes: un atacante no puede devolverte fallos ya corregidos.</p></div>
     </div>
   </div>
 </section>
@@ -325,11 +350,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <div class="card"><div class="tag">Recomendada</div><h3>Imagen BIOS · ruxos-bios.img</h3><p>Para QEMU y PCs en modo Legacy/CSM. En este modo también funciona un teclado USB.</p><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-bios.img">Descargar BIOS</a></div>
       <div class="card"><div class="tag">PCs modernas</div><h3>Imagen UEFI · ruxos-uefi.img</h3><p>Para equipos UEFI. Requiere desactivar Secure Boot y, por ahora, un teclado PS/2.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-uefi.img">Descargar UEFI</a></div>
       <div class="card"><div class="tag">Tus datos</div><h3>Disco de datos · ruxos-datos.img</h3><p>8 MB vacíos donde RuxOS guarda cuentas y archivos cifrados. Descárgalo una vez y consérvalo.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-datos.img">Descargar disco</a></div>
+      <div class="card"><div class="tag">Programas</div><h3>Disco de paquetes · ruxos-paquetes.img</h3><p>Programas firmados para instalar con <code>instalar</code>, y dos paquetes maliciosos de demostración que RuxOS rechaza.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-paquetes.img">Descargar paquetes</a></div>
       <div class="card"><div class="tag">Verificación</div><h3>Sumas SHA-256</h3><p>Comprueba que la imagen no se alteró antes de arrancarla.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/SHA256SUMS.txt">Descargar sumas</a></div>
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>1 · Verifica</h3><p>En PowerShell, compara con <code>SHA256SUMS.txt</code>:</p><pre class="cmd">Get-FileHash .\ruxos-bios.img -Algorithm SHA256</pre></div>
-      <div class="card"><h3>2 · Prueba en QEMU</h3><p>Con QEMU instalado (<code>winget install SoftwareFreedomConservancy.QEMU</code>):</p><pre class="cmd">qemu-system-x86_64 -cpu max -m 256M -drive format=raw,file=ruxos-bios.img -drive format=raw,file=ruxos-datos.img</pre></div>
+      <div class="card"><h3>2 · Prueba en QEMU</h3><p>Con QEMU instalado (<code>winget install SoftwareFreedomConservancy.QEMU</code>):</p><pre class="cmd">qemu-system-x86_64 -cpu max -m 256M -drive format=raw,file=ruxos-bios.img -drive format=raw,file=ruxos-datos.img -drive format=raw,file=ruxos-paquetes.img</pre></div>
       <div class="card"><h3>3 · Arranca desde USB</h3>
         <ol class="steps">
           <li><strong>USB vacía:</strong> se borrará todo.</li>
@@ -354,7 +380,9 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li class="done"><span class="st">Hecho · v0.2</span><b>Programas en modo usuario</b><span class="d">Anillo 3, llamadas al sistema, cargador ELF, memoria aislada y ataques bloqueados.</span></li>
       <li class="done"><span class="st">Hecho · v0.3</span><b>Multitarea</b><span class="d">Planificador preventivo propio: hasta 32 programas a la vez, cada uno con su pila del kernel protegida.</span></li>
       <li class="done"><span class="st">Hecho · v0.4</span><b>Disco y archivos cifrados</b><span class="d">Driver ATA propio, cuentas que se conservan al apagar, guardado A/B y archivos cifrados con tu contraseña.</span></li>
-      <li class="next"><span class="st">Siguiente</span><b>Instalar programas y actualizaciones firmadas</b><span class="d">Programas desde el disco y actualizaciones del sistema con firmas Ed25519 y vuelta atrás segura (A/B).</span></li>
+      <li class="done"><span class="st">Hecho · v0.5</span><b>Programas firmados</b><span class="d">Paquetes con firma Ed25519 propia, verificada al instalar y al ejecutar, con protección contra versiones antiguas.</span></li>
+      <li class="next"><span class="st">Siguiente</span><b>Programas conocidos y actualizar el sistema</b><span class="d">Bibliotecas C y Rust estándar para recompilar programas de código abierto ya existentes, y actualizaciones firmadas del propio sistema con vuelta atrás segura (A/B).</span></li>
+      <li><span class="st">Después</span><b>Compatibilidad con programas de Linux</b><span class="d">Ejecutar programas de Linux sin recompilarlos, imitando sus llamadas al sistema con código propio.</span></li>
       <li><span class="st">Después</span><b>USB, toda la RAM y más hardware</b><span class="d">Driver xHCI propio para teclados y memorias USB.</span></li>
       <li><span class="st">Después</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas y terminal gráfica.</span></li>
       <li><span class="st">Después</span><b>Red segura y navegador propio</b><span class="d">TCP/IP, DNS y TLS; un navegador sencillo para HTML y CSS.</span></li>
@@ -367,9 +395,10 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.4.0:</p>
+    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.5.0:</p>
     <ul class="limits">
-      <li><strong>Solo los programas incluidos en RuxOS:</strong> aún no hay disco para instalar otros. Corren hasta 32 a la vez, pero en un solo núcleo de la CPU.</li>
+      <li><strong>Solo programas hechos para RuxOS:</strong> los incluidos y los paquetes firmados. Los programas de Windows o Linux aún no funcionan. Corren hasta 32 a la vez, en un solo núcleo de la CPU.</li>
+      <li><strong>El propio sistema no se actualiza solo:</strong> para una versión nueva de RuxOS hay que descargar su imagen. Los programas sí se actualizan con <code>instalar</code>.</li>
       <li><strong>Sin escritorio gráfico, red ni navegador.</strong> Están en la hoja de ruta.</li>
       <li><strong>Guardar requiere el disco de datos</strong> (<code>ruxos-datos.img</code>) en un controlador ATA: funciona en QEMU y en PCs con disco IDE. Al arrancar desde USB aún no se guarda nada: falta el driver USB.</li>
       <li><strong>Los nombres de usuario y de archivo no se cifran;</strong> el contenido sí. Con acceso físico al disco se pueden borrar o alterar cuentas (RuxOS lo detecta en los archivos, no en las cuentas).</li>
