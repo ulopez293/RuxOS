@@ -142,6 +142,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <nav aria-label="Secciones">
       <a href="#propio">Kernel propio</a>
       <a href="#ataques">Ataques</a>
+      <a href="#multitarea">Multitarea</a>
       <a href="#meta">Meta</a>
       <a href="#descargar">Descargar</a>
       <a href="#ruta">Hoja de ruta</a>
@@ -154,7 +155,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.2.0 alfa</div>
+      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.3.0 alfa</div>
       <h1>Blindado desde<br>el <em>kernel</em>.</h1>
       <p class="lead">RuxOS es un sistema operativo escrito <strong>desde cero en Rust</strong>, no está basado en Linux. Cada programa corre aislado y, si intenta atacar al sistema, el kernel lo detiene en el acto.</p>
       <div class="btns">
@@ -167,7 +168,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS con todas las etapas en OK">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — arranque</span></div>
-<pre id="boot"><span class="b">RuxOS v0.2.0</span>  Sistema operativo seguro escrito en Rust
+<pre id="boot"><span class="b">RuxOS v0.3.0</span>  Sistema operativo seguro escrito en Rust
   <span class="ok">[ OK ]</span> GDT + TSS (pila IST para fallos dobles)
   <span class="ok">[ OK ]</span> Tabla de interrupciones (IDT)
   <span class="ok">[ OK ]</span> Heap del kernel (páginas no ejecutables, W^X)
@@ -220,11 +221,32 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
         <li><span class="st">BLOQUEADO</span><div><b>Modificar su propio código</b><span>El código es de solo lectura. Ninguna página es escribible y ejecutable a la vez (W^X).</span></div></li>
         <li><span class="st">BLOQUEADO</span><div><b>Engañar al kernel con punteros</b><span>Cada puntero se valida en las tablas de páginas del proceso antes de tocarlo; SMAP sigue activo.</span></div></li>
         <li><span class="st">BLOQUEADO</span><div><b>Instrucciones privilegiadas</b><span>Los programas corren en el anillo 3 y no pueden apagar interrupciones ni tocar registros del sistema.</span></div></li>
-        <li><span class="st">BLOQUEADO</span><div><b>Colgar el sistema</b><span>Cada programa tiene un tiempo máximo: un bucle infinito no bloquea el equipo.</span></div></li>
+        <li><span class="st">BLOQUEADO</span><div><b>Colgar el sistema</b><span>El planificador le quita la CPU cada 10 ms y cada programa tiene un tiempo máximo de CPU: un bucle infinito no frena a los demás.</span></div></li>
       </ul>
       <figure>
         <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="captura.png" alt="Captura real de RuxOS ejecutando la orden pruebas"></div>
         <figcaption>Captura real de RuxOS v0.2.0 tras ejecutar <code>pruebas</code>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="multitarea">
+  <div class="wrap">
+    <div class="kicker">// nuevo en v0.3</div>
+    <h2>Varios programas a la vez. Ninguno manda.</h2>
+    <p class="sub">RuxOS v0.3 tiene un planificador preventivo propio. Lanza programas en segundo plano con <code>ejecutar &lt;programa&gt; &amp;</code>, míralos con <code>procesos</code> y detenlos con <code>matar</code> o con Ctrl+C.</p>
+    <div class="attacks">
+      <ul class="alist">
+        <li><span class="st">PROBADO</span><div><b>Turnos de 10 ms</b><span>El temporizador interrumpe al programa aunque no coopere. En la prueba, dos bucles infinitos idénticos recibieron exactamente el mismo tiempo de CPU.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>El sistema sigue respondiendo</b><span>Con bucles infinitos en segundo plano, la consola sigue aceptando órdenes y otros programas siguen ejecutándose.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>Cada uno con su pila</b><span>Cada proceso tiene su propia pila del kernel, con una página de guarda que detiene cualquier desbordamiento.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>Solo el dueño lo detiene</b><span>Un usuario solo puede detener sus propios programas; detener los de otro exige ser administrador y confirmar la contraseña.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>Sin restos al terminar</b><span>Al cerrar sesión se detienen tus programas. Su memoria se borra y se devuelve: <code>info</code> marca 0 KiB.</span></div></li>
+      </ul>
+      <figure>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="multitarea.png" width="620" height="625" alt="Captura real de RuxOS: dos bucles infinitos en segundo plano, un programa en primer plano, la lista de procesos y ambos bucles detenidos con matar"></div>
+        <figcaption>Captura real de RuxOS v0.3.0: dos bucles infinitos en segundo plano, <code>hola</code> en primer plano, <code>procesos</code> y <code>matar</code>.</figcaption>
       </figure>
     </div>
   </div>
@@ -255,7 +277,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// ya funciona</div>
     <h2>Seguridad en cada capa</h2>
-    <p class="sub">Todo esto está implementado en la versión 0.2.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
+    <p class="sub">Todo esto está implementado en la versión 0.3.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
     <div class="grid">
       <div class="card"><div class="tag">CPU</div><h3>NX, WP, SMEP, SMAP, UMIP</h3><p>Datos no ejecutables, código del kernel inmodificable, y el kernel nunca ejecuta ni toca memoria de usuario por accidente.</p></div>
       <div class="card"><div class="tag">Procesos</div><h3>Espacios aislados</h3><p>Cada programa tiene su propia memoria, que se borra al terminar. Registros a cero al entrar: nada del kernel se filtra.</p></div>
@@ -263,6 +285,8 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <div class="card"><div class="tag">Cuentas</div><h3>PBKDF2-HMAC-SHA256</h3><p>Contraseñas con sal aleatoria y comparación en tiempo constante. Nunca se guardan en claro.</p></div>
       <div class="card"><div class="tag">Acceso</div><h3>Contra fuerza bruta</h3><p>Bloqueo exponencial, retardo en cada fallo y mensajes que no revelan si un usuario existe.</p></div>
       <div class="card"><div class="tag">Sesión</div><h3>Roles y auditoría</h3><p>Las órdenes de administrador piden la contraseña de nuevo; cada evento de seguridad queda registrado.</p></div>
+      <div class="card"><div class="tag">Multitarea</div><h3>Nadie acapara la CPU</h3><p>Planificador preventivo: cada programa tiene turnos de 10 ms. Al cerrar sesión se detienen todos tus programas.</p></div>
+      <div class="card"><div class="tag">Memoria</div><h3>Pilas con guarda, cero fugas</h3><p>Cada proceso tiene su propia pila del kernel con página de guarda. Al terminar, su memoria se borra y <code>info</code> lo comprueba: 0 KiB.</p></div>
     </div>
   </div>
 </section>
@@ -302,7 +326,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li class="done"><span class="st">Hecho</span><b>Kernel x86_64, arranque BIOS y UEFI</b><span class="d">Paginación, heap, interrupciones, consola gráfica.</span></li>
       <li class="done"><span class="st">Hecho</span><b>Endurecimiento, criptografía, cuentas y shell</b><span class="d">NX, SMEP, SMAP, PBKDF2, roles, auditoría.</span></li>
       <li class="done"><span class="st">Hecho · v0.2</span><b>Programas en modo usuario</b><span class="d">Anillo 3, llamadas al sistema, cargador ELF, memoria aislada y ataques bloqueados.</span></li>
-      <li class="next"><span class="st">Siguiente</span><b>Multitarea</b><span class="d">Varios programas a la vez con un planificador propio.</span></li>
+      <li class="done"><span class="st">Hecho · v0.3</span><b>Multitarea</b><span class="d">Planificador preventivo propio: hasta 32 programas a la vez, cada uno con su pila del kernel protegida.</span></li>
       <li class="next"><span class="st">Siguiente</span><b>Disco, FAT32 y actualizaciones firmadas</b><span class="d">Guardar datos, instalar programas y actualizar el sistema con firmas Ed25519 y vuelta atrás segura (A/B).</span></li>
       <li><span class="st">Después</span><b>USB, toda la RAM y más hardware</b><span class="d">Driver xHCI propio para teclados y memorias USB.</span></li>
       <li><span class="st">Después</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas y terminal gráfica.</span></li>
@@ -316,9 +340,9 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.2.0:</p>
+    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.3.0:</p>
     <ul class="limits">
-      <li><strong>Un programa a la vez</strong>, y solo los incluidos en RuxOS: aún no hay disco para instalar otros.</li>
+      <li><strong>Solo los programas incluidos en RuxOS:</strong> aún no hay disco para instalar otros. Corren hasta 32 a la vez, pero en un solo núcleo de la CPU.</li>
       <li><strong>Sin escritorio gráfico, red ni navegador.</strong> Están en la hoja de ruta.</li>
       <li><strong>Las cuentas no se guardan al apagar.</strong> Viven en memoria hasta que llegue el soporte de disco.</li>
       <li><strong>Teclado:</strong> PS/2, o USB solo en modo Legacy/CSM.</li>
