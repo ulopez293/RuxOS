@@ -141,6 +141,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <a class="brand" href="#"><img src="logo.svg" alt=""><span class="name">Rux<b>OS</b></span></a>
     <nav aria-label="Secciones">
       <a href="#propio">Kernel propio</a>
+      <a href="#escritorio">Escritorio</a>
       <a href="#ataques">Ataques</a>
       <a href="#multitarea">Multitarea</a>
       <a href="#disco">Disco</a>
@@ -157,7 +158,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.6.0 alfa</div>
+      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.7.0 alfa</div>
       <h1>Blindado desde<br>el <em>kernel</em>.</h1>
       <p class="lead">RuxOS es un sistema operativo escrito <strong>desde cero en Rust</strong>, no está basado en Linux. Cada programa corre aislado y, si intenta atacar al sistema, el kernel lo detiene en el acto.</p>
       <div class="btns">
@@ -170,7 +171,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS con todas las etapas en OK">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — arranque</span></div>
-<pre id="boot"><span class="b">RuxOS v0.6.0</span>  Sistema operativo seguro escrito en Rust
+<pre id="boot"><span class="b">RuxOS v0.7.0</span>  Sistema operativo seguro escrito en Rust
   <span class="ok">[ OK ]</span> GDT + TSS (pila IST para fallos dobles)
   <span class="ok">[ OK ]</span> Tabla de interrupciones (IDT)
   <span class="ok">[ OK ]</span> Heap del kernel (páginas no ejecutables, W^X)
@@ -179,7 +180,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <span class="ok">[ OK ]</span> Autoprueba criptográfica (SHA-256, HMAC, ChaCha20)
   <span class="ok">[ OK ]</span> Firmas Ed25519 (RFC 8032) y clave de RuxOS
   <span class="ok">[ OK ]</span> Modo usuario (anillo 3, SYSCALL, espacios aislados)
-  <span class="ok">[ OK ]</span> Interrupciones (PIC, temporizador 100 Hz, teclado)
+  <span class="ok">[ OK ]</span> Interrupciones (PIC, temporizador 100 Hz, teclado, ratón)
   <span class="ok">[ OK ]</span> Reloj de tiempo real (RTC)
   <span class="ok">[ OK ]</span> Disco de datos (ATA, copias A/B con SHA-256)
 <span class="c">admin@ruxos#</span> pruebas
@@ -202,6 +203,21 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <div class="stat"><b>0</b><span>contraseñas de fábrica</span></div>
   </div>
 </div>
+
+<section id="escritorio">
+  <div class="wrap">
+    <div class="kicker">// nuevo en v0.7</div>
+    <h2>Ya tiene escritorio. También escrito desde cero.</h2>
+    <p class="sub">Ventanas, menú, barra de tareas y ratón, dibujados por el propio RuxOS sin ninguna biblioteca gráfica de otro sistema.</p>
+    <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="escritorio.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Captura real del escritorio de RuxOS con la terminal, el monitor del sistema y la calculadora"></div>
+    <figcaption>Captura real de RuxOS v0.7.0.</figcaption></figure>
+    <div class="grid">
+      <div class="card"><h3>Siete aplicaciones</h3><p>Terminal, Archivos, Editor de texto, Programas, Monitor, Calculadora y Ajustes.</p></div>
+      <div class="card"><h3>Teclado en español</h3><p>Distribuciones de Latinoamérica, España y EE. UU., con ñ y acentos. Se recuerda al apagar.</p></div>
+      <div class="card"><h3>Privado al bloquear</h3><p>Al bloquear la pantalla se ocultan todas las ventanas. Si te alejas con la terminal libre, se bloquea sola a los 5 minutos.</p></div>
+    </div>
+  </div>
+</section>
 
 <section id="propio">
   <div class="wrap">
@@ -304,7 +320,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
 <section id="linux">
   <div class="wrap">
-    <div class="kicker">// nuevo en v0.6</div>
+    <div class="kicker">// desde v0.6</div>
     <h2>Ejecuta programas de Linux. Sin ser Linux.</h2>
     <p class="sub">RuxOS entiende las llamadas al sistema de Linux con código propio. Herramientas conocidas como <code>wc</code>, <code>cat</code>, <code>factor</code>, <code>base64</code> y <code>head</code> (de <a href="https://github.com/uutils/coreutils">uutils</a>, código abierto) corren sin modificarlas. Y lo hacen con reglas más estrictas que en Linux:</p>
     <div class="attacks">
@@ -382,7 +398,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// descargar</div>
     <h2>Pruébalo hoy</h2>
-    <p class="sub">Imágenes de disco de unos 3 MB. Lo más seguro es empezar en una máquina virtual.</p>
+    <p class="sub">Imágenes de disco de unos 5 MB. Lo más seguro es empezar en una máquina virtual.</p>
     <div class="dl">
       <div class="card"><div class="tag">Recomendada</div><h3>Imagen BIOS · ruxos-bios.img</h3><p>Para QEMU y PCs en modo Legacy/CSM. En este modo también funciona un teclado USB.</p><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-bios.img">Descargar BIOS</a></div>
       <div class="card"><div class="tag">PCs modernas</div><h3>Imagen UEFI · ruxos-uefi.img</h3><p>Para equipos UEFI. Requiere desactivar Secure Boot y, por ahora, un teclado PS/2.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-uefi.img">Descargar UEFI</a></div>
@@ -419,10 +435,10 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li class="done"><span class="st">Hecho · v0.4</span><b>Disco y archivos cifrados</b><span class="d">Driver ATA propio, cuentas que se conservan al apagar, guardado A/B y archivos cifrados con tu contraseña.</span></li>
       <li class="done"><span class="st">Hecho · v0.5</span><b>Programas firmados</b><span class="d">Paquetes con firma Ed25519 propia, verificada al instalar y al ejecutar, con protección contra versiones antiguas.</span></li>
       <li class="done"><span class="st">Hecho · v0.6</span><b>Programas de Linux y velocidad</b><span class="d">Capa de compatibilidad propia para programas estáticos de consola, disco por DMA, reloj de precisión y kernel optimizado.</span></li>
+      <li class="done"><span class="st">Hecho · v0.7</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas, menú, siete aplicaciones y teclado en español.</span></li>
       <li class="next"><span class="st">Siguiente</span><b>Actualizar el propio sistema</b><span class="d">Actualizaciones firmadas de RuxOS con vuelta atrás segura (A/B).</span></li>
       <li><span class="st">Después</span><b>Hilos, varios núcleos y defensas contra Spectre</b><span class="d">Para ejecutar programas de Linux más grandes y proteger CPUs antiguas.</span></li>
       <li><span class="st">Después</span><b>USB, toda la RAM y más hardware</b><span class="d">Driver xHCI propio para teclados y memorias USB.</span></li>
-      <li><span class="st">Después</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas y terminal gráfica.</span></li>
       <li><span class="st">Después</span><b>Red segura y navegador propio</b><span class="d">TCP/IP, DNS y TLS; un navegador sencillo para HTML y CSS.</span></li>
       <li><span class="st">Después</span><b>Antimalware con Rusticida</b><span class="d">El motor de <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> analizará cada programa antes de ejecutarlo.</span></li>
     </ul>
@@ -433,16 +449,17 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.6.0:</p>
+    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.7.0:</p>
     <ul class="limits">
       <li><strong>De Linux, solo programas sencillos:</strong> de consola, estáticos, de un solo hilo y firmados por RuxOS. No pueden escribir archivos, usar la red ni crear procesos. Chrome, Firefox o los juegos no funcionan, y los programas de Windows tampoco.</li>
       <li><strong>Sin defensas contra Spectre y Meltdown.</strong> En CPUs antiguas vulnerables, un programa malicioso podría leer memoria del kernel.</li>
       <li><strong>Un solo núcleo de la CPU,</strong> con hasta 32 programas a la vez.</li>
       <li><strong>El propio sistema no se actualiza solo:</strong> para una versión nueva de RuxOS hay que descargar su imagen. Los programas sí se actualizan con <code>instalar</code>.</li>
-      <li><strong>Sin escritorio gráfico, red ni navegador.</strong> Están en la hoja de ruta.</li>
+      <li><strong>Sin red ni navegador.</strong> Están en la hoja de ruta.</li>
+      <li><strong>El escritorio aún es básico:</strong> sus siete aplicaciones forman parte del kernel y los programas externos solo muestran texto en la terminal. No hay copiar y pegar, ni sonido, ni cámara.</li>
       <li><strong>Guardar requiere el disco de datos</strong> (<code>ruxos-datos.img</code>) de 32 MB en un controlador ATA. El de 8 MB de versiones anteriores sigue valiendo, pero en él apenas caben programas de Linux. Funciona en QEMU y en PCs con disco IDE. Al arrancar desde USB aún no se guarda nada: falta el driver USB.</li>
       <li><strong>Los nombres de usuario y de archivo no se cifran;</strong> el contenido sí. Con acceso físico al disco se pueden borrar o alterar cuentas (RuxOS lo detecta en los archivos, no en las cuentas).</li>
-      <li><strong>Teclado:</strong> PS/2, o USB solo en modo Legacy/CSM.</li>
+      <li><strong>Teclado y ratón:</strong> PS/2, o USB solo en modo Legacy/CSM y si la BIOS lo emula.</li>
       <li><strong>Gráficas:</strong> solo pantalla básica. Sin aceleración 3D: los drivers de NVIDIA no existen para RuxOS.</li>
       <li><strong>Secure Boot:</strong> hay que desactivarlo; el cargador no está firmado.</li>
       <li><strong>Sin auditoría externa.</strong> Proyecto joven de una persona: no lo uses para proteger información importante.</li>
