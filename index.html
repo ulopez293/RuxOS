@@ -140,6 +140,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.svg" alt=""><span class="name">Rux<b>OS</b></span></a>
     <nav aria-label="Secciones">
+      <a href="#probar">Descargar</a>
       <a href="#base">Cómo está hecho</a>
       <a href="#ataques">Aislamiento</a>
       <a href="#archivos">Archivos</a>
@@ -155,12 +156,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel de Linux <b>·</b> sistema en Rust <b>·</b> v0.9 en desarrollo</div>
+      <div class="eyebrow">&gt; kernel de Linux <b>·</b> sistema en Rust <b>·</b> v0.9.0 de prueba</div>
       <h1>Linux por dentro.<br><em>Blindado</em> en Rust.</h1>
       <p class="lead">RuxOS usa el <strong>kernel de Linux</strong>, sin modificar, para funcionar con el hardware y los programas que ya existen. Encima va un <strong>sistema propio escrito en Rust</strong>, donde cada programa corre encerrado y solo ve lo que tú le das.</p>
       <div class="btns">
-        <a class="btn primary" href="#ataques">Ver cómo aísla los programas</a>
-        <a class="btn" href="#ruta">Qué falta para usarlo</a>
+        <a class="btn primary" href="#probar">Probar la v0.9.0</a>
+        <a class="btn" href="#limites">Qué no hace todavía</a>
       </div>
     </div>
     <div class="dragon"><img src="logo.svg" width="420" height="420" alt="Logo de RuxOS: cabeza de dragón azul facetada"></div>
@@ -171,9 +172,9 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <pre id="boot"><span class="b">RuxOS 0.9.0</span> · kernel de Linux, sistema en Rust
   <span class="ok">[ OK ]</span> Dispositivos
   <span class="ok">[ OK ]</span> Grupos de control
-  <span class="ok">[ OK ]</span> Carpeta del usuario
   <span class="ok">[ OK ]</span> Kernel endurecido
   <span class="ok">[ OK ]</span> Aislamiento de programas (Landlock)
+  <span class="ok">[ OK ]</span> Disco de datos cifrado
 <span class="c">ruxos#</span> ejecutar wc notas.txt
  1  3 13 notas.txt
 <span class="c">ruxos#</span> ejecutar ataque-base
@@ -183,17 +184,39 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <span class="ok">[BLOQUEADO]</span> abrir una conexión de red
   <span class="ok">[BLOQUEADO]</span> cargar código en el kernel (eBPF)
   <span class="ok">[BLOQUEADO]</span> memoria escribible y ejecutable
-<span class="ok">35 de 35 ataques bloqueados.</span>
+<span class="ok">36 de 36 ataques bloqueados.</span>
 <span class="c">ruxos#</span> <span class="cursor"></span></pre>
   </div>
 
   <div class="stats">
     <div class="stat"><b>Linux</b><span>kernel sin modificar</span></div>
-    <div class="stat"><b>Rust</b><span>arranque, terminal y aislamiento propios</span></div>
-    <div class="stat"><b>35/35</b><span>intentos de salir de la caja, bloqueados</span></div>
+    <div class="stat"><b>Rust</b><span>arranque, escritorio y aislamiento propios</span></div>
+    <div class="stat"><b>51/51</b><span>intentos de salir de la caja, bloqueados</span></div>
     <div class="stat"><b>0</b><span>permisos por defecto para un programa</span></div>
   </div>
 </div>
+
+<section id="probar">
+  <div class="wrap">
+    <div class="kicker">// versión 0.9.0</div>
+    <h2>Un escritorio completo, desde una USB.</h2>
+    <p class="sub">Archivos, internet en modo lectura, bloc de notas, terminal, calculadora, administrador de tareas, ajustes y Claude. Todo corre sobre el kernel de Linux, sin otra distribución debajo.</p>
+    <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · v0.9.0 · QEMU</span></div><img src="escritorio.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Escritorio de RuxOS con una página web abierta en modo lectura y el administrador de tareas"></div></figure>
+    <div class="grid">
+      <div class="card"><div class="tag">Disco</div><h3>Cifrado desde el primer día</h3><p>Tu contraseña abre el disco (Argon2id y AES-XTS). Si la olvidas, nadie puede recuperar los archivos.</p></div>
+      <div class="card"><div class="tag">Arranque</div><h3>Firmado, con dos copias</h3><p>El cargador comprueba la firma antes de arrancar. Si una versión nueva falla tres veces, vuelve sola a la anterior.</p></div>
+      <div class="card"><div class="tag">Claude</div><h3>Pide permiso para todo</h3><p>Con tu propia clave de la API. Cada orden o archivo se te enseña antes, y solo se hace si lo apruebas.</p></div>
+    </div>
+    <h3 style="margin-top:34px">Cómo probarlo</h3>
+    <ul class="alist">
+      <li><span class="st">1</span><div><b>Graba la imagen</b><span>Descomprime el ZIP y graba el <code>.img</code> con <a href="https://rufus.ie/es/">Rufus</a> o balenaEtcher en una USB de 2 GB o más. <strong>Se borra todo lo que tenga la USB.</strong></span></div></li>
+      <li><span class="st">2</span><div><b>Arranca desde la USB</b><span>Necesita una PC de 64 bits con UEFI y Secure Boot desactivado. Si Windows usa BitLocker, ten a mano la clave de recuperación antes de cambiarlo.</span></div></li>
+      <li><span class="st">3</span><div><b>Crea tu cuenta</b><span>Los datos se guardan en la propia USB. RuxOS no monta ni escribe los demás discos; en la prueba, el otro disco quedó idéntico.</span></div></li>
+    </ul>
+    <p class="note"><strong>Solo se ha probado en máquina virtual,</strong> no en una PC real. Haz una copia de lo importante antes de probarlo.</p>
+    <div class="btns"><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/tag/v0.9.0">Descargar la v0.9.0</a></div>
+  </div>
+</section>
 
 <section id="base">
   <div class="wrap">
@@ -202,7 +225,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <p class="sub">RuxOS no parte de Ubuntu ni de Debian. El kernel de Linux arranca un único programa, el nuestro, y desde ahí construimos el resto. Es el mismo enfoque de Android: kernel de Linux, sistema propio.</p>
     <div class="grid">
       <div class="card"><div class="tag">De Linux</div><h3>El kernel</h3><p>Memoria, procesos, discos, red y drivers. Lo desarrollan miles de personas y es software libre (GPLv2). Lo usamos sin cambios, así que actualizarlo es sustituir un archivo.</p></div>
-      <div class="card"><div class="tag">Nuestro, en Rust</div><h3>El sistema</h3><p>El primer proceso, la terminal, el aislamiento de programas y la forma de guardar archivos. Después, el escritorio, las actualizaciones y los permisos de Claude.</p></div>
+      <div class="card"><div class="tag">Nuestro, en Rust</div><h3>El sistema</h3><p>El cargador, el primer proceso, el escritorio, la red, el disco cifrado, el aislamiento de programas, las actualizaciones y los permisos de Claude.</p></div>
       <div class="card"><div class="tag">De otros</div><h3>Los programas</h3><p>Los de siempre. Hoy corren herramientas de consola como <code>wc</code> o <code>cat</code>, de <a href="https://github.com/uutils/coreutils">uutils</a>. La meta es llegar a VS Code, navegadores y Docker.</p></div>
     </div>
   </div>
@@ -216,12 +239,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <ul class="alist">
       <li><span class="st">ARCHIVOS</span><div><b>Solo ve los que nombras</b><span><code>ejecutar wc notas.txt</code> le entrega una copia de ese archivo. Los demás no puede abrirlos (Landlock).</span></div></li>
       <li><span class="st">KERNEL</span><div><b>Lista cerrada de peticiones</b><span>Un programa solo puede pedir al kernel lo que está permitido. Lo demás se rechaza, y así se expone mucha menos superficie a ataques (seccomp).</span></div></li>
-      <li><span class="st">RED</span><div><b>Sin conexión</b><span>Cada programa tiene su propia red, vacía. Dar internet a uno concreto está en camino.</span></div></li>
+      <li><span class="st">RED</span><div><b>Sin conexión, salvo permiso</b><span>Cada programa tiene su propia red, vacía. Si le das internet, por TCP solo puede conectarse al puerto de HTTPS (443), y no puede esperar conexiones.</span></div></li>
       <li><span class="st">MEMORIA</span><div><b>Sin código nuevo</b><span>No puede crear memoria ejecutable ni modificar su propio código (MDWE).</span></div></li>
       <li><span class="st">IDENTIDAD</span><div><b>Un usuario distinto en cada ejecución</b><span>Sin privilegios y sin forma de recuperarlos. No puede tocar a otros programas ni crear procesos.</span></div></li>
       <li><span class="st">LÍMITES</span><div><b>No puede acaparar el equipo</b><span>Tope de 256 MB de memoria y 64 tareas. Al terminar, se cierra todo lo que dejó abierto.</span></div></li>
     </ul>
-    <p class="note">«35 de 35» son los intentos de <code>ataque-base</code>, un programa que escribimos para esto. Aparte se probaron un bucle infinito y agotar la memoria. Es una buena señal, no una garantía: no hay auditoría externa, y un fallo del kernel de Linux también afectaría a RuxOS.</p>
+    <p class="note">«51 de 51» son los intentos de <code>ataque-base</code>, un programa que escribimos para esto: 36 sin internet y 15 con internet. Aparte se probaron un bucle infinito y agotar la memoria. Es una buena señal, no una garantía: no hay auditoría externa, y un fallo del kernel de Linux también afectaría a RuxOS.</p>
   </div>
 </section>
 
@@ -250,11 +273,12 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
     <ul class="road">
       <li class="done"><span class="st">Hecho</span><b>Arranque sobre el kernel de Linux</b><span class="d">Un primer proceso propio en Rust, sin ninguna distribución debajo.</span></li>
       <li class="done"><span class="st">Hecho</span><b>Programas encerrados y archivos con vuelta atrás</b><span class="d">Archivos, red, memoria, identidad y límites por programa.</span></li>
-      <li class="next"><span class="st">Siguiente</span><b>Disco, cuentas y red por programa</b><span class="d">Archivos que se conservan al apagar, cifrados, e internet solo para quien tú digas.</span></li>
-      <li><span class="st">Después</span><b>Imagen para descargar y actualizaciones firmadas</b><span class="d">También del kernel de Linux, con vuelta atrás si algo falla.</span></li>
-      <li><span class="st">Después</span><b>Escritorio en Rust</b><span class="d">Ventanas, sonido, wifi, USB y cámara, con los drivers de Linux.</span></li>
-      <li><span class="st">Después</span><b>Claude con permisos</b><span class="d">Un asistente que puede actuar en el sistema, y tú apruebas cada paso. Ya lo hicimos en el kernel anterior.</span></li>
-      <li><span class="st">Después</span><b>VS Code, navegador, Teams y Docker</b><span class="d">Con las bibliotecas que necesitan, también dentro de sus cajas.</span></li>
+      <li class="done"><span class="st">Hecho</span><b>Disco cifrado, cuentas y red por programa</b><span class="d">Internet solo para quien tú digas.</span></li>
+      <li class="done"><span class="st">Hecho</span><b>Imagen para USB y actualizaciones firmadas</b><span class="d">También del kernel de Linux, con vuelta atrás si algo falla.</span></li>
+      <li class="done"><span class="st">Hecho</span><b>Escritorio en Rust y Claude con permisos</b><span class="d">Ventanas, archivos, internet en modo lectura, notas y ajustes.</span></li>
+      <li class="next"><span class="st">Siguiente</span><b>Wifi, sonido y pruebas en PC reales</b><span class="d">Los drivers ya vienen en el kernel; falta el firmware y manejarlos desde RuxOS.</span></li>
+      <li><span class="st">Después</span><b>Un navegador completo</b><span class="d">Antes, el escritorio debe admitir ventanas de programas externos (Wayland).</span></li>
+      <li><span class="st">Después</span><b>VS Code, Teams y Docker</b><span class="d">Con las bibliotecas que necesitan, también dentro de sus cajas.</span></li>
       <li><span class="st">Después</span><b>Antimalware con Rusticida</b><span class="d">El motor de <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> analizará cada programa antes de ejecutarlo. Falta adaptarlo a Linux.</span></li>
     </ul>
   </div>
@@ -264,14 +288,16 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">La nueva base acaba de arrancar. Hoy es una demostración técnica, no un sistema para usar a diario:</p>
+    <p class="sub">Es una versión de prueba, no un sistema para usar a diario:</p>
     <ul class="limits">
-      <li><strong>Aún no se puede descargar</strong> la versión sobre Linux.</li>
-      <li><strong>Solo terminal:</strong> sin escritorio, sonido ni cámara.</li>
-      <li><strong>Los archivos se pierden al apagar:</strong> todavía viven en memoria.</li>
-      <li><strong>Sin red ni cuentas de usuario.</strong></li>
-      <li><strong>Solo programas de consola:</strong> VS Code, Teams, Docker y los navegadores aún no funcionan.</li>
-      <li><strong>Probado en QEMU,</strong> no en una PC real.</li>
+      <li><strong>Sin probar en una PC real.</strong> Todo se ha comprobado en QEMU.</li>
+      <li><strong>Red solo por cable</strong> (IPv4). Sin wifi.</li>
+      <li><strong>Sin sonido, cámara ni impresora.</strong></li>
+      <li><strong>Internet en modo lectura:</strong> texto y enlaces, sin imágenes, vídeo ni JavaScript. No sirve para iniciar sesión en páginas.</li>
+      <li><strong>VS Code, Teams, WorkSpaces, Docker y los programas de Windows no funcionan.</strong></li>
+      <li><strong>Gráficos sin aceleración:</strong> usa la pantalla que prepara el firmware, sin el driver de NVIDIA.</li>
+      <li><strong>Las cuentas comparten la clave del disco:</strong> separan carpetas, no protegen del administrador.</li>
+      <li><strong>Claude necesita tu propia clave</strong> de la API, que se paga aparte. Con el servidor real solo se probó el rechazo de una clave falsa.</li>
       <li><strong>Sin auditoría externa.</strong> No lo uses para proteger información importante.</li>
     </ul>
   </div>
@@ -284,7 +310,7 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
     <div class="grid">
       <div class="card"><h3>¿RuxOS es Linux?</h3><p>Usa el kernel de Linux, sí. El sistema que va encima es propio. No es una versión de Ubuntu, Debian ni otra distribución.</p></div>
       <div class="card"><h3>¿No tenía un kernel propio?</h3><p>Sí, hasta la v0.8. Era un kernel desde cero en Rust, pero darle wifi, cámara, gráficos y navegadores habría llevado años. Con el de Linux, esos drivers ya existen.</p></div>
-      <div class="card"><h3>¿Recibirá las mejoras de Linux?</h3><p>Sí. Como no modificamos el kernel, podemos pasar a cada versión nueva, probarla y enviarla. Que esa actualización sea automática está en la hoja de ruta.</p></div>
+      <div class="card"><h3>¿Recibirá las mejoras de Linux?</h3><p>Sí. Como no modificamos el kernel, podemos pasar a cada versión nueva, probarla y enviarla. No llega sola: la instalas con la orden <code>actualizar</code>, y si falla se vuelve a la anterior.</p></div>
       <div class="card"><h3>¿Es más seguro que Linux?</h3><p>El kernel es el mismo, así que sus fallos nos afectan igual. La diferencia es que aquí cada programa nace encerrado, y en una distribución normal suele ser opcional.</p></div>
     </div>
   </div>
@@ -295,8 +321,6 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
     <div class="kicker">// proyecto anterior</div>
     <h2>El kernel propio, archivado en la v0.8.</h2>
     <p class="sub">Antes de esta etapa, RuxOS tenía su propio kernel escrito desde cero en Rust, con escritorio, archivos cifrados y un cliente de Claude con permisos. Ya no es la base de RuxOS, pero se puede seguir descargando y probando en QEMU.</p>
-    <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · kernel anterior · QEMU</span></div><img src="escritorio.png" width="1280" height="720" loading="lazy" style="width:100%;height:auto;display:block" alt="Escritorio del kernel anterior de RuxOS con la terminal, el monitor del sistema y la calculadora"></div>
-    <figcaption>Captura de RuxOS v0.7.0, con el kernel anterior.</figcaption></figure>
     <div class="btns"><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/tag/v0.8.0">Descargar la v0.8.0 (kernel anterior)</a></div>
   </div>
 </section>
@@ -305,7 +329,7 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
 <footer>
   <div class="wrap">
     <div><a class="brand" href="#"><img src="logo.svg" alt=""><span class="name">Rux<b>OS</b></span></a><div style="margin-top:6px">Creado por Ubaldo López · © 2026<br>Linux® es una marca registrada de Linus Torvalds.</div></div>
-    <div class="mono" style="font-size:.8rem"><a href="https://github.com/ulopez293/RuxOS/releases">Versiones</a> · <a href="https://github.com/ulopez293/RuxOS/issues">Preguntar en GitHub</a> · <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> · <a href="fuentes/OFL-space-grotesk.txt">Licencias de fuentes</a></div>
+    <div class="mono" style="font-size:.8rem"><a href="https://github.com/ulopez293/RuxOS/releases">Versiones y código GPL</a> · <a href="https://github.com/ulopez293/RuxOS/issues">Preguntar en GitHub</a> · <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> · <a href="fuentes/OFL-space-grotesk.txt">Licencias de fuentes</a></div>
   </div>
 </footer>
 

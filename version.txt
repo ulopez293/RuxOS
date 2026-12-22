@@ -1,0 +1,1 @@
+0.9.0 https://github.com/ulopez293/RuxOS/releases/download/v0.9.0/ruxos-0.9.0.sis
