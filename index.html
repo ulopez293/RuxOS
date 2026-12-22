@@ -143,6 +143,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <a href="#propio">Kernel propio</a>
       <a href="#ataques">Ataques</a>
       <a href="#multitarea">Multitarea</a>
+      <a href="#disco">Disco</a>
       <a href="#meta">Meta</a>
       <a href="#descargar">Descargar</a>
       <a href="#ruta">Hoja de ruta</a>
@@ -155,7 +156,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.3.0 alfa</div>
+      <div class="eyebrow">&gt; kernel propio <b>·</b> escrito en Rust <b>·</b> v0.4.0 alfa</div>
       <h1>Blindado desde<br>el <em>kernel</em>.</h1>
       <p class="lead">RuxOS es un sistema operativo escrito <strong>desde cero en Rust</strong>, no está basado en Linux. Cada programa corre aislado y, si intenta atacar al sistema, el kernel lo detiene en el acto.</p>
       <div class="btns">
@@ -168,15 +169,16 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS con todas las etapas en OK">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — arranque</span></div>
-<pre id="boot"><span class="b">RuxOS v0.3.0</span>  Sistema operativo seguro escrito en Rust
+<pre id="boot"><span class="b">RuxOS v0.4.0</span>  Sistema operativo seguro escrito en Rust
   <span class="ok">[ OK ]</span> GDT + TSS (pila IST para fallos dobles)
   <span class="ok">[ OK ]</span> Tabla de interrupciones (IDT)
   <span class="ok">[ OK ]</span> Heap del kernel (páginas no ejecutables, W^X)
   <span class="ok">[ OK ]</span> Endurecimiento de CPU (NX, WP, SMEP, SMAP, UMIP)
   <span class="ok">[ OK ]</span> Generador aleatorio (RDRAND)
-  <span class="ok">[ OK ]</span> Autoprueba criptográfica (SHA-256 / HMAC)
+  <span class="ok">[ OK ]</span> Autoprueba criptográfica (SHA-256, HMAC, ChaCha20)
   <span class="ok">[ OK ]</span> Modo usuario (anillo 3, SYSCALL, espacios aislados)
   <span class="ok">[ OK ]</span> Interrupciones (PIC, temporizador 100 Hz, teclado)
+  <span class="ok">[ OK ]</span> Disco de datos (ATA, copias A/B con SHA-256)
 <span class="c">admin@ruxos#</span> pruebas
   <span class="ok">[BLOQUEADO]</span> Leer la memoria del kernel
   <span class="ok">[BLOQUEADO]</span> Ejecutar código inyectado (NX)
@@ -191,7 +193,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="stats">
     <div class="stat"><b>100 %</b><span>kernel propio, sin código de Linux</span></div>
     <div class="stat"><b>6/6</b><span>ataques bloqueados en cada prueba</span></div>
-    <div class="stat"><b>8/8</b><span>etapas de arranque verificadas</span></div>
+    <div class="stat"><b>9/9</b><span>etapas de arranque verificadas</span></div>
     <div class="stat"><b>0</b><span>contraseñas de fábrica</span></div>
   </div>
 </div>
@@ -233,7 +235,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
 <section id="multitarea">
   <div class="wrap">
-    <div class="kicker">// nuevo en v0.3</div>
+    <div class="kicker">// desde v0.3</div>
     <h2>Varios programas a la vez. Ninguno manda.</h2>
     <p class="sub">RuxOS v0.3 tiene un planificador preventivo propio. Lanza programas en segundo plano con <code>ejecutar &lt;programa&gt; &amp;</code>, míralos con <code>procesos</code> y detenlos con <code>matar</code> o con Ctrl+C.</p>
     <div class="attacks">
@@ -247,6 +249,27 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <figure>
         <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="multitarea.png" width="620" height="625" alt="Captura real de RuxOS: dos bucles infinitos en segundo plano, un programa en primer plano, la lista de procesos y ambos bucles detenidos con matar"></div>
         <figcaption>Captura real de RuxOS v0.3.0: dos bucles infinitos en segundo plano, <code>hola</code> en primer plano, <code>procesos</code> y <code>matar</code>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="disco">
+  <div class="wrap">
+    <div class="kicker">// nuevo en v0.4</div>
+    <h2>Apaga el equipo. Tus datos siguen ahí, cifrados.</h2>
+    <p class="sub">RuxOS v0.4 guarda las cuentas y tus archivos en un disco de datos, con un driver de disco propio. Prueba <code>escribir notas.txt hola</code>, <code>archivos</code>, <code>leer notas.txt</code> y <code>disco</code>.</p>
+    <div class="attacks">
+      <ul class="alist">
+        <li><span class="st">PROBADO</span><div><b>Sobrevive al apagado</b><span>Cuentas, archivos e intentos fallidos se restauran al arrancar: reiniciar no sirve para saltarse el bloqueo de una cuenta.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>Ni el administrador lee tus archivos</b><span>Se cifran con ChaCha20 y una clave que solo tu contraseña abre. En el disco no aparece ni el texto ni las contraseñas.</span></div></li>
+        <li><span class="st">BLOQUEADO</span><div><b>Alterar un archivo en el disco</b><span>Un atacante cambió un byte del archivo cifrado y rehízo la suma SHA-256 del disco. RuxOS lo detectó con HMAC-SHA256 y rechazó el archivo.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>A prueba de apagones</b><span>Con la copia más reciente dañada, RuxOS arrancó con la anterior y solo se perdió el último cambio.</span></div></li>
+        <li><span class="st">PROBADO</span><div><b>No toca otros discos</b><span>Solo escribe en un disco que lleve la firma de RuxOS: nunca en el disco de arranque ni en el de tu Windows.</span></div></li>
+      </ul>
+      <figure>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · QEMU</span></div><img src="disco.png" width="560" height="656" alt="Captura real de RuxOS tras reiniciar: cuentas y archivos restaurados, la usuaria ana lista y lee su archivo diario.txt y no puede ver el del administrador"></div>
+        <figcaption>Captura real de RuxOS v0.4.0 tras reiniciar: ana ve y lee su archivo, pero no el del administrador.</figcaption>
       </figure>
     </div>
   </div>
@@ -277,7 +300,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// ya funciona</div>
     <h2>Seguridad en cada capa</h2>
-    <p class="sub">Todo esto está implementado en la versión 0.3.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
+    <p class="sub">Todo esto está implementado en la versión 0.4.0. La orden <code>info</code> muestra qué protecciones están activas en tu equipo.</p>
     <div class="grid">
       <div class="card"><div class="tag">CPU</div><h3>NX, WP, SMEP, SMAP, UMIP</h3><p>Datos no ejecutables, código del kernel inmodificable, y el kernel nunca ejecuta ni toca memoria de usuario por accidente.</p></div>
       <div class="card"><div class="tag">Procesos</div><h3>Espacios aislados</h3><p>Cada programa tiene su propia memoria, que se borra al terminar. Registros a cero al entrar: nada del kernel se filtra.</p></div>
@@ -287,6 +310,8 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <div class="card"><div class="tag">Sesión</div><h3>Roles y auditoría</h3><p>Las órdenes de administrador piden la contraseña de nuevo; cada evento de seguridad queda registrado.</p></div>
       <div class="card"><div class="tag">Multitarea</div><h3>Nadie acapara la CPU</h3><p>Planificador preventivo: cada programa tiene turnos de 10 ms. Al cerrar sesión se detienen todos tus programas.</p></div>
       <div class="card"><div class="tag">Memoria</div><h3>Pilas con guarda, cero fugas</h3><p>Cada proceso tiene su propia pila del kernel con página de guarda. Al terminar, su memoria se borra y <code>info</code> lo comprueba: 0 KiB.</p></div>
+      <div class="card"><div class="tag">Disco</div><h3>Archivos cifrados</h3><p>Cada archivo se cifra con ChaCha20 y una clave que solo tu contraseña abre. Ni el administrador puede leerlo.</p></div>
+      <div class="card"><div class="tag">Guardado</div><h3>A prueba de apagones</h3><p>Dos copias con SHA-256: si se va la luz a mitad de un guardado, RuxOS arranca con la copia anterior.</p></div>
     </div>
   </div>
 </section>
@@ -299,11 +324,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
     <div class="dl">
       <div class="card"><div class="tag">Recomendada</div><h3>Imagen BIOS · ruxos-bios.img</h3><p>Para QEMU y PCs en modo Legacy/CSM. En este modo también funciona un teclado USB.</p><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-bios.img">Descargar BIOS</a></div>
       <div class="card"><div class="tag">PCs modernas</div><h3>Imagen UEFI · ruxos-uefi.img</h3><p>Para equipos UEFI. Requiere desactivar Secure Boot y, por ahora, un teclado PS/2.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-uefi.img">Descargar UEFI</a></div>
+      <div class="card"><div class="tag">Tus datos</div><h3>Disco de datos · ruxos-datos.img</h3><p>8 MB vacíos donde RuxOS guarda cuentas y archivos cifrados. Descárgalo una vez y consérvalo.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/ruxos-datos.img">Descargar disco</a></div>
       <div class="card"><div class="tag">Verificación</div><h3>Sumas SHA-256</h3><p>Comprueba que la imagen no se alteró antes de arrancarla.</p><a class="btn" href="https://github.com/ulopez293/RuxOS/releases/latest/download/SHA256SUMS.txt">Descargar sumas</a></div>
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>1 · Verifica</h3><p>En PowerShell, compara con <code>SHA256SUMS.txt</code>:</p><pre class="cmd">Get-FileHash .\ruxos-bios.img -Algorithm SHA256</pre></div>
-      <div class="card"><h3>2 · Prueba en QEMU</h3><p>Con QEMU instalado (<code>winget install SoftwareFreedomConservancy.QEMU</code>):</p><pre class="cmd">qemu-system-x86_64 -cpu max -m 256M -drive format=raw,file=ruxos-bios.img</pre></div>
+      <div class="card"><h3>2 · Prueba en QEMU</h3><p>Con QEMU instalado (<code>winget install SoftwareFreedomConservancy.QEMU</code>):</p><pre class="cmd">qemu-system-x86_64 -cpu max -m 256M -drive format=raw,file=ruxos-bios.img -drive format=raw,file=ruxos-datos.img</pre></div>
       <div class="card"><h3>3 · Arranca desde USB</h3>
         <ol class="steps">
           <li><strong>USB vacía:</strong> se borrará todo.</li>
@@ -327,7 +353,8 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li class="done"><span class="st">Hecho</span><b>Endurecimiento, criptografía, cuentas y shell</b><span class="d">NX, SMEP, SMAP, PBKDF2, roles, auditoría.</span></li>
       <li class="done"><span class="st">Hecho · v0.2</span><b>Programas en modo usuario</b><span class="d">Anillo 3, llamadas al sistema, cargador ELF, memoria aislada y ataques bloqueados.</span></li>
       <li class="done"><span class="st">Hecho · v0.3</span><b>Multitarea</b><span class="d">Planificador preventivo propio: hasta 32 programas a la vez, cada uno con su pila del kernel protegida.</span></li>
-      <li class="next"><span class="st">Siguiente</span><b>Disco, FAT32 y actualizaciones firmadas</b><span class="d">Guardar datos, instalar programas y actualizar el sistema con firmas Ed25519 y vuelta atrás segura (A/B).</span></li>
+      <li class="done"><span class="st">Hecho · v0.4</span><b>Disco y archivos cifrados</b><span class="d">Driver ATA propio, cuentas que se conservan al apagar, guardado A/B y archivos cifrados con tu contraseña.</span></li>
+      <li class="next"><span class="st">Siguiente</span><b>Instalar programas y actualizaciones firmadas</b><span class="d">Programas desde el disco y actualizaciones del sistema con firmas Ed25519 y vuelta atrás segura (A/B).</span></li>
       <li><span class="st">Después</span><b>USB, toda la RAM y más hardware</b><span class="d">Driver xHCI propio para teclados y memorias USB.</span></li>
       <li><span class="st">Después</span><b>Escritorio gráfico</b><span class="d">Ratón, ventanas y terminal gráfica.</span></li>
       <li><span class="st">Después</span><b>Red segura y navegador propio</b><span class="d">TCP/IP, DNS y TLS; un navegador sencillo para HTML y CSS.</span></li>
@@ -340,11 +367,12 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="kicker">// límites</div>
     <h2>Lo que todavía no hace</h2>
-    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.3.0:</p>
+    <p class="sub">Un sistema que esconde sus límites te pone en peligro. Estos son los de la versión 0.4.0:</p>
     <ul class="limits">
       <li><strong>Solo los programas incluidos en RuxOS:</strong> aún no hay disco para instalar otros. Corren hasta 32 a la vez, pero en un solo núcleo de la CPU.</li>
       <li><strong>Sin escritorio gráfico, red ni navegador.</strong> Están en la hoja de ruta.</li>
-      <li><strong>Las cuentas no se guardan al apagar.</strong> Viven en memoria hasta que llegue el soporte de disco.</li>
+      <li><strong>Guardar requiere el disco de datos</strong> (<code>ruxos-datos.img</code>) en un controlador ATA: funciona en QEMU y en PCs con disco IDE. Al arrancar desde USB aún no se guarda nada: falta el driver USB.</li>
+      <li><strong>Los nombres de usuario y de archivo no se cifran;</strong> el contenido sí. Con acceso físico al disco se pueden borrar o alterar cuentas (RuxOS lo detecta en los archivos, no en las cuentas).</li>
       <li><strong>Teclado:</strong> PS/2, o USB solo en modo Legacy/CSM.</li>
       <li><strong>Gráficas:</strong> solo pantalla básica. Sin aceleración 3D: los drivers de NVIDIA no existen para RuxOS.</li>
       <li><strong>Secure Boot:</strong> hay que desactivarlo; el cargador no está firmado.</li>
