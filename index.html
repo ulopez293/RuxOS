@@ -156,11 +156,11 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">&gt; kernel de Linux <b>·</b> sistema en Rust <b>·</b> v0.9.0 de prueba</div>
+      <div class="eyebrow">&gt; kernel de Linux <b>·</b> sistema en Rust <b>·</b> v0.9.1 de prueba</div>
       <h1>Linux por dentro.<br><em>Blindado</em> en Rust.</h1>
       <p class="lead">RuxOS usa el <strong>kernel de Linux</strong>, sin modificar, para funcionar con el hardware y los programas que ya existen. Encima va un <strong>sistema propio escrito en Rust</strong>, donde cada programa corre encerrado y solo ve lo que tú le das.</p>
       <div class="btns">
-        <a class="btn primary" href="#probar">Probar la v0.9.0</a>
+        <a class="btn primary" href="#probar">Probar la v0.9.1</a>
         <a class="btn" href="#limites">Qué no hace todavía</a>
       </div>
     </div>
@@ -169,7 +169,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
   <div class="term" role="img" aria-label="Arranque real de RuxOS sobre el kernel de Linux y prueba de ataques bloqueados">
     <div class="bar"><i></i><i></i><i></i><span>ruxos — salida real en QEMU (resumida)</span></div>
-<pre id="boot"><span class="b">RuxOS 0.9.0</span> · kernel de Linux, sistema en Rust
+<pre id="boot"><span class="b">RuxOS 0.9.1</span> · kernel de Linux, sistema en Rust
   <span class="ok">[ OK ]</span> Dispositivos
   <span class="ok">[ OK ]</span> Grupos de control
   <span class="ok">[ OK ]</span> Kernel endurecido
@@ -198,7 +198,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
 
 <section id="probar">
   <div class="wrap">
-    <div class="kicker">// versión 0.9.0</div>
+    <div class="kicker">// versión 0.9.1</div>
     <h2>Un escritorio completo, desde una USB.</h2>
     <p class="sub">Archivos, internet en modo lectura, bloc de notas, terminal, calculadora, administrador de tareas, ajustes y Claude. Todo corre sobre el kernel de Linux, sin otra distribución debajo.</p>
     <figure style="margin:26px 0"><div class="term"><div class="bar"><i></i><i></i><i></i><span>captura real · v0.9.0 · QEMU</span></div><img src="escritorio.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Escritorio de RuxOS con una página web abierta en modo lectura y el administrador de tareas"></div></figure>
@@ -214,7 +214,7 @@ footer .brand{font-size:1.05rem}footer .brand img{width:26px;height:26px}
       <li><span class="st">3</span><div><b>Crea tu cuenta</b><span>Los datos se guardan en la propia USB. RuxOS no monta ni escribe los demás discos; en la prueba, el otro disco quedó idéntico.</span></div></li>
     </ul>
     <p class="note"><strong>Solo se ha probado en máquina virtual,</strong> no en una PC real. Haz una copia de lo importante antes de probarlo.</p>
-    <div class="btns"><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/tag/v0.9.0">Descargar la v0.9.0</a></div>
+    <div class="btns"><a class="btn primary" href="https://github.com/ulopez293/RuxOS/releases/tag/v0.9.1">Descargar la v0.9.1</a></div>
   </div>
 </section>
 
@@ -276,7 +276,7 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
       <li class="done"><span class="st">Hecho</span><b>Disco cifrado, cuentas y red por programa</b><span class="d">Internet solo para quien tú digas.</span></li>
       <li class="done"><span class="st">Hecho</span><b>Imagen para USB y actualizaciones firmadas</b><span class="d">También del kernel de Linux, con vuelta atrás si algo falla.</span></li>
       <li class="done"><span class="st">Hecho</span><b>Escritorio en Rust y Claude con permisos</b><span class="d">Ventanas, archivos, internet en modo lectura, notas y ajustes.</span></li>
-      <li class="next"><span class="st">Siguiente</span><b>Wifi, sonido y pruebas en PC reales</b><span class="d">Los drivers ya vienen en el kernel; falta el firmware y manejarlos desde RuxOS.</span></li>
+      <li class="next"><span class="st">Siguiente</span><b>Diseño nuevo y pruebas en PC reales</b><span class="d">Barra flotante, búsqueda, clic derecho y ventanas que se acomodan. El wifi y el sonido ya están, probados en máquina virtual.</span></li>
       <li><span class="st">Después</span><b>Un navegador completo</b><span class="d">Antes, el escritorio debe admitir ventanas de programas externos (Wayland).</span></li>
       <li><span class="st">Después</span><b>VS Code, Teams y Docker</b><span class="d">Con las bibliotecas que necesitan, también dentro de sus cajas.</span></li>
       <li><span class="st">Después</span><b>Antimalware con Rusticida</b><span class="d">El motor de <a href="https://ulopez293.github.io/rusticida/">Rusticida</a> analizará cada programa antes de ejecutarlo. Falta adaptarlo a Linux.</span></li>
@@ -291,8 +291,8 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
     <p class="sub">Es una versión de prueba, no un sistema para usar a diario:</p>
     <ul class="limits">
       <li><strong>Sin probar en una PC real.</strong> Todo se ha comprobado en QEMU.</li>
-      <li><strong>Red solo por cable</strong> (IPv4). Sin wifi.</li>
-      <li><strong>Sin sonido, cámara ni impresora.</strong></li>
+      <li><strong>Wifi sin probar en adaptadores reales.</strong> WPA2 y WPA3 funcionan contra una red simulada. Se incluye firmware para adaptadores Realtek y algunos Atheros; otras marcas todavía no. Solo IPv4.</li>
+      <li><strong>Sin cámara ni impresora.</strong> El sonido tiene volumen y prueba de bocinas, pero aún no hay reproductor.</li>
       <li><strong>Internet en modo lectura:</strong> texto y enlaces, sin imágenes, vídeo ni JavaScript. No sirve para iniciar sesión en páginas.</li>
       <li><strong>VS Code, Teams, WorkSpaces, Docker y los programas de Windows no funcionan.</strong></li>
       <li><strong>Gráficos sin aceleración:</strong> usa la pantalla que prepara el firmware, sin el driver de NVIDIA.</li>
@@ -310,7 +310,7 @@ Sus cambios se descartaron: tus archivos quedan como estaban.
     <div class="grid">
       <div class="card"><h3>¿RuxOS es Linux?</h3><p>Usa el kernel de Linux, sí. El sistema que va encima es propio. No es una versión de Ubuntu, Debian ni otra distribución.</p></div>
       <div class="card"><h3>¿No tenía un kernel propio?</h3><p>Sí, hasta la v0.8. Era un kernel desde cero en Rust, pero darle wifi, cámara, gráficos y navegadores habría llevado años. Con el de Linux, esos drivers ya existen.</p></div>
-      <div class="card"><h3>¿Recibirá las mejoras de Linux?</h3><p>Sí. Como no modificamos el kernel, podemos pasar a cada versión nueva, probarla y enviarla. No llega sola: la instalas con la orden <code>actualizar</code>, y si falla se vuelve a la anterior.</p></div>
+      <div class="card"><h3>¿Recibirá las mejoras de Linux?</h3><p>Sí. Como no modificamos el kernel, podemos pasar a cada versión nueva, probarla y enviarla. No llega sola: RuxOS te avisa y la instalas desde Ajustes, y si falla se vuelve a la anterior.</p></div>
       <div class="card"><h3>¿Es más seguro que Linux?</h3><p>El kernel es el mismo, así que sus fallos nos afectan igual. La diferencia es que aquí cada programa nace encerrado, y en una distribución normal suele ser opcional.</p></div>
     </div>
   </div>
